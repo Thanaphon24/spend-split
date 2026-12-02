@@ -263,7 +263,7 @@ $("qrimg").addEventListener("change",async function(){
   $("amt").value=q.amount||"";
   if(pm){b=pm.b;cat=pm.c;$("note").value=pm.n;}else{$("note").value=q.name.slice(0,60);}
   $("bsel").value=String(b);fillCats(cat);
-  var head="ผู้รับ: "+(q.name||"ไม่ระบุชื่อ")+" · "+(q.amount?fmt(q.amount):"QR นี้ไม่มียอด กรอกยอดเอง")+(q.crcOk?"":" · รหัสตรวจสอบ QR ไม่ผ่าน ตรวจยอดและผู้รับให้ดี");
+  var head="ผู้รับ: "+(q.name||"ไม่ระบุชื่อ")+" · "+(q.amount?"฿"+q.amount.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2}):"QR นี้ไม่มียอด กรอกยอดเอง")+(q.crcOk?"":" · รหัสตรวจสอบ QR ไม่ผ่าน ตรวจยอดและผู้รับให้ดี");
   if(!pm&&aiJson&&q.name){
     st.textContent=head+" · กำลังให้ AI เดาหมวด…";
     try{
@@ -327,7 +327,7 @@ $("newcb").addEventListener("click",function(){
       var st=$("scanst");
       st.textContent="กำลังอ่านสลิป…";
       var prompt="รูปนี้ควรเป็นสลิปโอนเงินของธนาคารไทย อ่านแล้วตอบเป็น JSON อย่างเดียว รูปแบบ "
-        +'{"amount": ตัวเลขจำนวนเงินที่โอน หรือ null ถ้าไม่ใช่สลิป, "recipient": "ชื่อผู้รับ", "account": "เลขบัญชีหรือพร้อมเพย์ปลายทางตามที่แสดงในสลิปเท่านั้น", "memo": "บันทึกช่วยจำในสลิป ถ้าไม่มีให้เว้นว่าง", "date": "YYYY-MM-DD แบบ ค.ศ. (แปลงจาก พ.ศ. ถ้าจำเป็น) หรือ null", "category": "ชื่อหมวดจากรายการที่ให้ หรือ null"} '
+        +'{"amount": ตัวเลขจำนวนเงินที่โอน หรือ null ถ้าไม่ใช่สลิป, "recipient": "ชื่อผู้รับ", "account": "เลขบัญชีหรือพร้อมเพย์ปลายทางตามที่แสดงในสลิปเท่านั้น", "memo": "บันทึกช่วยจำในสลิป ถ้าไม่มีให้เว้นว่าง", "date": "YYYY-MM-DD แบบ ค.ศ. ปีบนสลิปไทยเป็น พ.ศ. และมักย่อเหลือสองหลัก เช่น 69 คือ พ.ศ. 2569 คือ ค.ศ. 2026 ให้แปลงเป็น ค.ศ. เสมอ หรือ null", "category": "ชื่อหมวดจากรายการที่ให้ หรือ null"} '
         +"หมวดที่เลือกได้: "+S.cats.map(function(x){return x.n}).join(", ")+" ถ้าผู้รับเกี่ยวกับ Dime ให้เลือก ลงทุน DIME ถ้าไม่แน่ใจให้ใช้ null";
       try{
         var r=await sample.json(prompt,{images:[f]});
@@ -340,7 +340,7 @@ $("newcb").addEventListener("click",function(){
         if(pm)b=pm.b;else S.cats.forEach(function(x){if(x.n===cat)b=x.b;});
         $("bsel").value=String(b);fillCats(cat);
         $("note").value=pm?pm.n:String(r.memo||r.recipient||"").slice(0,60);
-        slipDate=/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:null;
+        slipDate=/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")&&r.date>="2000-01-01"&&r.date<=new Date(Date.now()+864e5).toISOString().slice(0,10)?r.date:null;
         st.textContent=pm?"ผู้รับรายนี้เคยบันทึกไว้แล้ว เติมหมวดให้ตามเดิม ตรวจแล้วกดเพิ่มรายจ่าย":"ผู้รับใหม่ เลือกหมวดและตั้งชื่อรายการ แล้วกดเพิ่ม ครั้งหน้าแอปจะจำให้";
       }catch(e){
         var c=e&&e.code;
