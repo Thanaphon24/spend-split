@@ -84,10 +84,10 @@ button{cursor:pointer}
 .add .full{grid-column:1/-1}
 .btn{background:var(--btn);color:#fff;border:0;border-radius:999px;font-weight:700;padding:11px 18px;box-shadow:0 3px 0 var(--btn-press)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-press)}
-.scan2{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:11px;margin-bottom:8px;cursor:pointer;border-radius:999px;font-weight:700}
+.scan,.scan2{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:11px;margin-bottom:8px;cursor:pointer;border-radius:999px;font-weight:700}
 .scan2{background:var(--card);border:2px solid var(--btn);color:var(--link)}
 .ico{width:22px;height:22px;flex:none}
-#qrst{margin-bottom:8px}
+#scanst,#qrst{margin-bottom:8px}
 summary{cursor:pointer}
 .newc{display:flex;gap:8px;margin-top:12px}
 .newc input{flex:1}
@@ -127,6 +127,7 @@ summary{cursor:pointer}
 <symbol id="st-house" viewBox="0 0 64 64"><rect x="42" y="11" width="7" height="14" rx="1.5" fill="#1F55D6"/><rect x="12" y="28" width="40" height="28" rx="4" fill="#FFE3A8"/><polygon points="7,33 32,9 57,33" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="4" stroke-linejoin="round"/><rect x="27" y="40" width="10" height="16" rx="3" fill="#FF8A5B"/><rect x="16" y="35" width="8" height="8" rx="2" fill="#8EC3FF"/><rect x="40" y="35" width="8" height="8" rx="2" fill="#8EC3FF"/></symbol>
 <symbol id="st-bag" viewBox="0 0 64 64"><path d="M22 25 Q22 10 32 10 Q42 10 42 25" stroke="#D2457A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M13 24 H51 L55 54 Q55.4 58 51.5 58 H12.5 Q8.6 58 9 54 Z" fill="#FF7AA2"/><ellipse cx="25" cy="39" rx="2.1" ry="2.7" fill="#0B2545"/><ellipse cx="39" cy="39" rx="2.1" ry="2.7" fill="#0B2545"/><path d="M28.5 44.5 Q32 48.5 35.5 44.5" stroke="#0B2545" stroke-width="2.1" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="45" rx="3" ry="1.9" fill="#fff" opacity=".55"/><ellipse cx="44" cy="45" rx="3" ry="1.9" fill="#fff" opacity=".55"/></symbol>
 <symbol id="st-note" viewBox="0 0 64 64"><path d="M9 8 H55 V42 L41 57 H9 Z" fill="#FFE27A"/><path d="M41 57 V45 Q41 42 44 42 H55 Z" fill="#F5C842"/><rect x="17" y="17" width="30" height="4.5" rx="2.2" fill="#2F6BFF"/><rect x="17" y="27" width="30" height="4.5" rx="2.2" fill="#2F6BFF" opacity=".55"/><rect x="17" y="37" width="15" height="4.5" rx="2.2" fill="#2F6BFF" opacity=".55"/></symbol>
+<symbol id="st-slip" viewBox="0 0 64 64"><path d="M14 6 H50 V58 L44 53 L38 58 L32 53 L26 58 L20 53 L14 58 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M23 19 H41 M23 29 H41 M23 39 H33" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="st-qr" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="8" y="8" width="19" height="19" rx="3"/><rect x="37" y="8" width="19" height="19" rx="3"/><rect x="8" y="37" width="19" height="19" rx="3"/></g><g fill="currentColor"><rect x="15" y="15" width="5" height="5"/><rect x="44" y="15" width="5" height="5"/><rect x="15" y="44" width="5" height="5"/><rect x="37" y="37" width="8" height="8" rx="1.5"/><rect x="48" y="48" width="8" height="8" rx="1.5"/><rect x="48" y="37" width="8" height="5" rx="1.5"/><rect x="37" y="50" width="5" height="6" rx="1.5"/></g></symbol>
 <symbol id="st-spark" viewBox="0 0 64 64"><path d="M32 4 Q34.5 29.5 60 32 Q34.5 34.5 32 60 Q29.5 34.5 4 32 Q29.5 29.5 32 4 Z" fill="#fff"/></symbol>
 </svg>
@@ -154,6 +155,11 @@ summary{cursor:pointer}
 
 <section class="card">
   <div class="ch"><h2>บันทึกรายจ่าย</h2><svg class="stk" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g filter="url(#rim)"><use href="#st-coin"/></g></svg></div>
+  <div id="slipbox">
+    <label class="btn scan" for="slip"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#st-slip"/></svg>สแกนสลิปโอนเงิน</label>
+    <input id="slip" type="file" accept="image/*" hidden>
+    <div class="lab" id="scanst" role="status">อ่านชื่อ ยอดเงิน และวันที่จากสลิปในเครื่องของคุณ ไม่ส่งรูปออกไปไหน (ครั้งแรกโหลดตัวอ่านราว 5 MB)</div>
+  </div>
   <div id="qrbox">
     <label class="scan2" for="qrimg"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#st-qr"/></svg>สแกน QR จ่ายเงิน (พร้อมเพย์)</label>
     <input id="qrimg" type="file" accept="image/*" hidden>
@@ -269,7 +275,7 @@ $("addb").addEventListener("click",function(){
   S.tx.push({id:Date.now(),m:mm,b:bb,c:cc,a:a,n:nn,d:dd});
   if(slipKey)S.payees[slipKey]={b:bb,c:cc,n:nn};
   if(mm!==M){M=mm;$("mon").value=M;}
-  slipDate=null;slipKey=null;$("qrst").textContent="";
+  slipDate=null;slipKey=null;$("qrst").textContent="";$("scanst").textContent=SCANHINT;
   $("amt").value="";$("note").value="";save();render();
 });
 $("list").addEventListener("click",function(e){
@@ -356,6 +362,165 @@ $("newcb").addEventListener("click",function(){
   if(!n||S.cats.some(function(x){return x.n===n}))return;
   S.cats.push({n:n,b:b});$("newc").value="";save();fillCats(n);
 });
+var SlipOCR=(function(){
+var TH="\\u0E00-\\u0E7F";
+function thNorm(s){return String(s||"").replace(/[ัิ-ฺ็-๎]/g,"")}
+function thFix(s){return String(s||"").replace(/ํา/g,"ำ")}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+var MABB=["มค","กพ","มีค","เมย","พค","มิย","กค","สค","กย","ตค","พย","ธค"];
+var MFULL=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+function monthOf(tok){
+  var t=String(tok||"").replace(/[.\s]/g,"").replace(/[่-์]/g,""),i;
+  if(!t)return -1;
+  for(i=0;i<12;i++)if(t===MFULL[i]||(t.length>=4&&MFULL[i].indexOf(t)===0))return i;
+  var best=9,bi=-1,tie=false;
+  for(i=0;i<12;i++){var dd=lev(t,MABB[i]);if(dd<best){best=dd;bi=i;tie=false}else if(dd===best)tie=true}
+  return(best<=1&&!tie)?bi:-1;
+}
+var DATE_RE=new RegExp("(\\d{1,2})\\s*([\\u0E00-\\u0E7F.]{2,14})\\s*(\\d{4}|\\d{2})(?!\\d)");
+function parseDate(lines,now){
+  var hi=new Date(now.getTime()+864e5).toISOString().slice(0,10);
+  for(var k=0;k<lines.length;k++){
+    var m=DATE_RE.exec(lines[k]);
+    if(!m)continue;
+    var d=Number(m[1]),mo=monthOf(m[2]),y=Number(m[3]);
+    if(mo<0||d<1||d>31)continue;
+    if(m[3].length===2)y=2500+y;
+    if(y>2400)y-=543;
+    if(new Date(Date.UTC(y,mo,d)).getUTCMonth()!==mo)continue;
+    var s=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    if(s>="2000-01-01"&&s<=hi)return s;
+  }
+  return null;
+}
+function parseAmount(text){
+  var t=thFix(text),re=/(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})\s*บาท/g,m,all=[],at=t.search(/จำนวน/);
+  while((m=re.exec(t))){var v=Number(m[1].replace(/,/g,"")+"."+m[2]);if(v>0)all.push({v:v,i:m.index})}
+  if(!all.length)return null;
+  if(at>=0)for(var i=0;i<all.length;i++)if(all[i].i>at)return all[i].v;
+  return all[0].v;
+}
+var BANK=/ธ\.\s*[ก-ฮ]|ธนาคาร|พร้อมเพย์|PromptPay|วอลเล็ท|วอลเลท|wallet|กสิกร|กรุงไทย|กรุงเทพ|ไทยพาณิชย์|กรุงศรี|ทหารไทย|ออมสิน/i;
+var STOP=/เลขที่รายการ|จำนวน|ค่าธรรมเนียม|สแกนตรวจสอบ/;
+var TITLE=/(?:^|\s)(?:นางสาว|นาง|นาย|น\.ส\.?|ด\.ช\.?|ด\.ญ\.?|คุณ|MISS|MRS|MR|MS)\.?\s*(\S.*)$/i;
+function last4(lines,from,to){
+  for(var i=from;i<=to&&i<lines.length;i++){
+    if(BANK.test(lines[i]))continue;
+    var runs=lines[i].match(/\d{4,5}/g);
+    if(runs)return runs[runs.length-1].slice(-4);
+  }
+  return "";
+}
+function cleanName(s){
+  s=String(s||"").replace(new RegExp("^[^"+TH+"A-Za-z]+"),"").replace(new RegExp("[^"+TH+"A-Za-z.\\s]+$"),"").replace(/[\s.]+$/,"").trim();
+  var m=TITLE.exec(s);
+  return (m?m[1]:s).replace(/\s+/g," ").trim();
+}
+function parseSlip(text,now){
+  now=now||new Date();
+  var raw=thFix(text),lines=raw.split("\n").map(function(l){return l.trim()}).filter(Boolean),stopAt=lines.length,i;
+  for(i=0;i<lines.length;i++)if(STOP.test(lines[i])){stopAt=i;break}
+  var banks=[],name="",acct="";
+  for(i=0;i<stopAt;i++)if(BANK.test(lines[i]))banks.push(i);
+  if(banks.length>=2){
+    var b=banks[banks.length-1];
+    name=cleanName(lines[b-1]);acct=last4(lines,b+1,Math.min(b+3,stopAt-1));
+  }else{
+    var titled=[];
+    for(i=0;i<stopAt;i++)if(TITLE.test(lines[i]))titled.push(i);
+    if(titled.length>=2){var t=titled[titled.length-1];name=cleanName(lines[t]);acct=last4(lines,t+1,Math.min(t+3,stopAt-1))}
+  }
+  return {amount:parseAmount(raw),name:name,acct:acct,date:parseDate(lines,now)};
+}
+function keyOf(name,acct){var n=thNorm(String(name||"").replace(/\s+/g,"")).toLowerCase();return n?n+"|"+(acct||""):null}
+function findPayee(payees,name,acct){
+  var key=keyOf(name,acct);if(!key)return null;
+  var nn=key.split("|")[0],ks=Object.keys(payees||{}),hit=[],i;
+  for(i=0;i<ks.length;i++){
+    if(ks[i].indexOf("qr|")===0)continue;
+    var p=ks[i].split("|"),n2=thNorm(p[0]).toLowerCase(),a2=p[1]||"";
+    if(n2===nn&&a2===(acct||""))return ks[i];
+    if(acct&&a2&&a2!==acct)continue;
+    if(n2===nn||(nn.length>=6&&n2.length>=6&&lev(n2,nn)<=1))hit.push(ks[i]);
+  }
+  return hit.length===1?hit[0]:null;
+}
+return {parse:parseSlip,key:keyOf,find:findPayee,norm:thNorm,month:monthOf,date:parseDate};
+})();
+var SCANHINT="อ่านชื่อ ยอดเงิน และวันที่จากสลิปในเครื่องของคุณ ไม่ส่งรูปออกไปไหน (ครั้งแรกโหลดตัวอ่านราว 5 MB)";
+(function(){
+  var TESS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+      LANG="https://cdn.jsdelivr.net/npm/@tesseract.js-data/tha/4.0.0_best_int",
+      TW=null,onp=null,idle=null,busy=false;
+  function loadScript(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no({code:"load"})};document.head.appendChild(s)})}
+  function reader(){
+    if(!TW){
+      TW=(window.Tesseract?Promise.resolve():loadScript(TESS)).then(function(){
+        return Tesseract.createWorker("tha",1,{langPath:LANG,logger:function(m){if(onp)onp(m)}});
+      }).then(function(w){return w.setParameters({tessedit_pageseg_mode:"4"}).then(function(){return w})})
+      .catch(function(){TW=null;throw {code:"load"}});
+    }
+    return TW;
+  }
+  function park(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){var t=TW;TW=null;if(t)t.then(function(w){return w.terminate()}).catch(function(){})},90000);
+  }
+  function prep(im,w){
+    var c=document.createElement("canvas"),x;
+    c.width=w;c.height=Math.max(1,Math.round(im.height*w/im.width));
+    x=c.getContext("2d",{willReadFrequently:true});
+    x.imageSmoothingQuality="high";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    var d=x.getImageData(0,0,c.width,c.height),p=d.data;
+    for(var i=0;i<p.length;i+=4){var g=(p[i]*299+p[i+1]*587+p[i+2]*114)/1000;p[i]=p[i+1]=p[i+2]=g}
+    x.putImageData(d,0,0);
+    return c;
+  }
+  async function readSlip(im,say){
+    var w=await reader(),res={amount:null,name:"",acct:"",date:null},ws=[1000,764];
+    for(var k=0;k<ws.length;k++){
+      say();
+      var out=await w.recognize(prep(im,ws[k])),r=SlipOCR.parse(out.data.text);
+      if(res.amount==null)res.amount=r.amount;
+      if(!res.name&&r.name){res.name=r.name;res.acct=r.acct}
+      if(!res.date)res.date=r.date;
+      if(res.amount!=null&&res.name&&res.date)break;
+    }
+    return res;
+  }
+  $("slip").addEventListener("change",async function(){
+    var f=this.files[0];this.value="";
+    if(!f||busy)return;
+    busy=true;slipKey=null;slipDate=null;
+    var st=$("scanst");
+    onp=function(m){
+      var p=m&&m.progress>=0?" "+Math.round(m.progress*100)+"%":"";
+      st.textContent=m&&m.status==="recognizing text"?"กำลังอ่านสลิป…"+p:"กำลังเตรียมตัวอ่านสลิป (ครั้งแรกโหลดข้อมูลราว 5 MB)…"+(m&&m.status==="loading language traineddata"?p:"");
+    };
+    st.textContent="กำลังเตรียมตัวอ่านสลิป…";
+    try{
+      var im;
+      try{im=await loadImg(f)}catch(e){st.textContent="เปิดรูปนี้ไม่ได้ ลองรูปอื่น";return}
+      var r=await readSlip(im,function(){st.textContent="กำลังอ่านสลิป…"});
+      if(r.amount==null&&!r.name){st.textContent="อ่านสลิปไม่ออก ลองรูปที่เห็นสลิปชัดและไม่เอียง หรือกรอกเอง";return}
+      var pk=r.name?SlipOCR.find(S.payees,r.name,r.acct):null,pm=pk?S.payees[pk]:null,b=0,cat="";
+      slipKey=r.name?(pk||SlipOCR.key(r.name,r.acct)):null;
+      slipDate=r.date;
+      if(r.amount!=null)$("amt").value=r.amount;
+      if(pm){b=pm.b;cat=pm.c;$("note").value=pm.n}else{$("note").value=r.name.slice(0,60)}
+      $("bsel").value=String(b);fillCats(cat);
+      var bits=[
+        r.name?"ผู้รับ: "+r.name:"อ่านชื่อผู้รับไม่ได้",
+        r.amount!=null?"฿"+r.amount.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2}):"อ่านยอดไม่ได้ กรอกยอดเอง",
+        r.date?"วันที่ "+Number(r.date.slice(8,10))+"/"+Number(r.date.slice(5,7))+"/"+(Number(r.date.slice(0,4))+543):"ไม่พบวันที่ ใช้วันนี้"
+      ];
+      st.textContent=bits.join(" · ")+(pm?" · เคยบันทึกผู้รับนี้แล้ว เติมหมวดให้ตามเดิม":(r.name?" · ผู้รับใหม่ เลือกหมวดแล้วกดเพิ่ม ครั้งหน้าแอปจะจำให้":""))+" · ตรวจให้ตรงกับสลิปก่อนกดเพิ่ม";
+      if(r.amount==null)$("amt").focus();
+    }catch(e){
+      st.textContent=e&&e.code==="load"?"โหลดตัวอ่านสลิปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือใช้สแกน QR / กรอกเอง":"อ่านสลิปไม่สำเร็จ ลองรูปที่ชัดขึ้น หรือกรอกเอง";
+    }finally{busy=false;onp=null;park()}
+  });
+})();
 try{localStorage.removeItem("spend-split-key")}catch(e){}
 render();
 </script>
